@@ -1,5 +1,5 @@
 # .Rprofile -- commands to execute at the beginning of each R session
-# Min-Yang puts this in his home directory (/home2/mlee)
+# Min-Yang used to put this in his home directory (/home2/mlee). Now he's not sure where to put it.
 # You can use this file to load packages, set options, etc.
 #
 # NOTE: changes in this file won't be reflected until after you quit
