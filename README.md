@@ -24,7 +24,6 @@ We need to store the personal access token on the servers. This is a great myste
 
 Open a terminal inside Rstudio and set you user.name and user.email
 ```
-```
 git config --global user.name your_github_user_name
 git config --global user.email your_email@noaa.gov
 git config --global credential.helper store
