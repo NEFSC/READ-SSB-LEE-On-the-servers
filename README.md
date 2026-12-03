@@ -1,11 +1,14 @@
-This repository contains information to get github working with Rstudio on the NEFSC servers. It is a bit of a pain; more pain than necessary if you are working on a normal computer.
+This repository contains information to get github working with Rstudio on the NEFSC cloud. It is a bit of a pain; more pain than necessary if you are working on a normal computer.
+
+For info on the containers, browse the repo at this point [e13db3](https://github.com/NEFSC/READ-SSB-LEE-On-the-servers/tree/e13db394775c439fe03c14d2809bb90b5911471e)
 
 # Connecting to Github
 
 This works for connecting over https. I have no idea what to do if you want to connect over ssh.
 
 ## Make a personal access token
-These instructions are functional as of on Dec 08, 2025 and works on the Rstudio on container.
+
+These instructions are functional as of on Dec 08, 2025 and works on the Rstudio on cloud.
 
 1. Sign into your github account.  In the top right, click the down arrow next to your profile pic and go down to settings.
 2. On the left hand side, select developer settings.
@@ -17,54 +20,26 @@ These instructions are functional as of on Dec 08, 2025 and works on the Rstudio
 Note: If you have already created a repo you would like to access, you will need to use the corresponding token to gain access to your repo not a new one. 
 
 ## Storing the personal access token on the servers
-We need to store the personal access token on the servers. This is a great mystery. A great mystery indeed.  I have mostly taken this info from [Some discussion on Stack Overflow](https://stackoverflow.com/questions/46645843/where-to-store-my-git-personal-access-token)
+We need to store the personal access token on the servers. This is a great mystery. A great mystery indeed.
 
-1. Use the rstudio interface to log into a server.
-2.  Type the following:
-
-
+Open a terminal inside Rstudio and set you user.name and user.email
 ```
-library(credentials)
-credential_helper_get()
-```
-The result of credential_helper_get() will probably say cache.  If it says "store" skip to step 5.
-
-3.  Inside Rstudio, open a unix terminal using Tools--> Terminal.  
-type
-```
-git config --list
-```
-
-This will probably say cache.  If so, type:
-
-```
-git config --global credential.helper store
-``` 
-
-You might be asked to put in your Personal Access Token at this time. You might not.  This is probably your first time using git on the servers, so take the chance to set  your user.name and user.email:
-
 ```
 git config --global user.name your_github_user_name
 git config --global user.email your_email@noaa.gov
+git config --global credential.helper store
 git config --list
 ```
 
-The final line just shows you the settings, so you can make sure you set them properly.
-
-4.  Use the R function *git_credential_update()* to update your token.  Copy/Paste the token that you made.
-
-5.  Restart R. (Session--> Restart R). Not sure if this is strictly necessary.
-
-5.  Trigger a "login-check". You can do this in many ways, including trying to push to a private repository. You can also try cloning a private repository from github. You can do this by going to:
-    1.  File--> New Project-->Version Control-->Git.
-    2.  Copy and paste in the url of a private repository, give it a directory name, and fill in the directory where it should reside, and click okay. 
-    3.  At the username prompt, type in your username.
-    4.  ***At the password prompt, type in your Personal Access Token from the previous section***.  This should be be saved permanently, so the next time you need to pull or push, you should not be asked for a password.
-    5.  The first time that you use this token, you will get a warning message that instructs you to visit a website to authorize. Do so. 
+In Rstudio's console type:
+```
+gitcreds::gitcreds_set()
+``` 
+and paste in your token. 
 
 
-If this doesn't work, try the following:
 
+I have not tried these yet:
 
 1. Try adding adding 
 ```
