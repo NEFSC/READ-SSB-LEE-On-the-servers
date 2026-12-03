@@ -8,11 +8,11 @@ This works for connecting over https. I have no idea what to do if you want to c
 
 ## Make a personal access token
 
-These instructions are functional as of on Dec 08, 2025 and works on the Rstudio on cloud.
+These instructions are functional as of on Dec 03, 2026 and works on the Rstudio on cloud.
 
 1. Sign into your github account.  In the top right, click the down arrow next to your profile pic and go down to settings.
 2. On the left hand side, select developer settings.
-3. Click Personal Access Tokens and generate a new classic token.  Change the expiration to "30 Days". Give it all the permissions. 
+3. Click Personal Access Tokens and generate a new classic token.  Change the expiration to "30 Days". Give it all the permissions. Or some. I don't know.
 4. Copy and Paste the that token somewhere safe, like KeePass.  Don't lose it. 
 5. Use the "Configure SSO" dropdown to authorize it for your organization.
 
@@ -35,7 +35,7 @@ In Rstudio's console type:
 ```
 gitcreds::gitcreds_set()
 ``` 
-and paste in your token. 
+and paste in your token. I'm not sure if this persists if you "start fresh" from the Rstudio Gateway tile. My guess is not.
 
 
 
